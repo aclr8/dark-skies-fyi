@@ -7,24 +7,17 @@ interface Props {
   nights: ParkNight[]
 }
 
-const ratingClass: Record<string, string> = {
-  great: 'rating-great',
-  good: 'rating-good',
-  marginal: 'rating-marginal',
-  poor: 'rating-poor',
-}
-
 // Same ramp used in the Planning Ahead table, so the same temp reads as the
-// same color everywhere on the page.
+// same color everywhere on the page. Colors come from the color-mode variables.
 const comfortColor: Record<string, string> = {
-  icy: '#3b82f6',
-  very_cold: '#38bdf8',
-  cold: '#22d3ee',
-  comfortable: '#4ade80',
-  warm: '#a3e635',
-  hot: '#fbbf24',
-  very_hot: '#f97316',
-  way_too_hot: '#f87171',
+  icy: 'var(--comfort-icy)',
+  very_cold: 'var(--comfort-very_cold)',
+  cold: 'var(--comfort-cold)',
+  comfortable: 'var(--comfort-comfortable)',
+  warm: 'var(--comfort-warm)',
+  hot: 'var(--comfort-hot)',
+  very_hot: 'var(--comfort-very_hot)',
+  way_too_hot: 'var(--comfort-way_too_hot)',
 }
 
 export default function WeeklySignal({ nights }: Props) {
@@ -55,9 +48,6 @@ export default function WeeklySignal({ nights }: Props) {
                   <h3 className="font-bold text-lg" style={{ color: 'var(--fg-primary)' }}>
                     {night.label}
                   </h3>
-                  <span className={`rating-pill ${ratingClass[night.rating]}`}>
-                    {night.rating_emoji} {night.rating.charAt(0).toUpperCase() + night.rating.slice(1)}
-                  </span>
                 </div>
                 <p className="text-sm mt-0.5" style={{ color: 'var(--fg-secondary)' }}>
                   {night.moon_phase_name} · {night.moon_illumination_pct}% lit
@@ -76,6 +66,13 @@ export default function WeeklySignal({ nights }: Props) {
                 )}
               </div>
               <div>{formatDuration(night.dark_window_minutes)} total</div>
+              <div className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+                ☀ {to12Hour(night.sunrise)} rise · {to12Hour(night.sunset)} set
+              </div>
+              <div className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+                <span style={{ color: 'var(--fg-primary)', fontWeight: 700, fontSize: '0.95rem' }}>☾</span>{' '}
+                {night.moonrise ? to12Hour(night.moonrise) : '—'} rise · {night.moonset ? to12Hour(night.moonset) : '—'} set
+              </div>
               {night.dark_window_temp_low_f !== null && night.dark_window_temp_high_f !== null && (
                 <div className="flex items-center justify-end gap-1.5 flex-wrap">
                   <span>
@@ -89,7 +86,7 @@ export default function WeeklySignal({ nights }: Props) {
                     return (
                       <span
                         className="inline-block px-2 py-0.5 rounded text-xs font-semibold"
-                        style={{ color: comfortColor[rating], background: `${comfortColor[rating]}22` }}
+                        style={{ color: comfortColor[rating], background: 'var(--chip-bg)' }}
                       >
                         {label}
                       </span>
@@ -100,24 +97,24 @@ export default function WeeklySignal({ nights }: Props) {
             </div>
           </div>
 
-          {night.moon_note && (
-            <p className="mt-3 text-sm rounded-lg px-3 py-2" style={{ background: 'rgba(245,158,11,0.1)', color: '#fbbf24' }}>
-              ⚠️ {night.moon_note}
-            </p>
-          )}
-
           {night.cloud_cover_available && night.cloud_cover_hourly.length > 0 && (
             <div className="mt-4">
               <p className="text-sm mb-2" style={{ color: 'var(--fg-secondary)' }}>
-                Cloud cover during dark window ({night.tz_abbr}, 24-hr)
+                Cloud cover during dark window ({night.tz_abbr}, 24-hr) · ☾ = moon in the sky that hour
               </p>
               <div className="flex gap-1 items-end h-10">
                 {night.cloud_cover_hourly.map((h) => {
                   const pct = h.pct
                   const height = Math.max(4, pct)
-                  const color = pct <= 10 ? '#4ade80' : pct <= 30 ? '#a3e635' : pct <= 50 ? '#fbbf24' : '#f87171'
+                  const color = pct <= 10 ? 'var(--cloud-clear)' : pct <= 30 ? 'var(--cloud-low)' : pct <= 50 ? 'var(--cloud-mid)' : 'var(--cloud-high)'
                   return (
-                    <div key={h.hour} className="flex flex-col items-center gap-1 flex-1" title={`${h.hour} ${night.tz_abbr}: ${pct}%`}>
+                    <div key={h.hour} className="flex flex-col items-center gap-1 flex-1" title={`${h.hour} ${night.tz_abbr}: ${pct}%${h.moon_up ? ', moon up' : ''}`}>
+                      <span
+                        aria-label={h.moon_up ? 'Moon up' : undefined}
+                        style={{ color: 'var(--fg-primary)', fontSize: '1rem', fontWeight: 700, lineHeight: 1, height: '1rem', textShadow: '0 0 6px var(--glow)' }}
+                      >
+                        {h.moon_up ? '☾' : ''}
+                      </span>
                       <div
                         style={{ height: `${height}%`, minHeight: 4, background: color, borderRadius: 2, width: '100%' }}
                       />
@@ -143,6 +140,9 @@ export default function WeeklySignal({ nights }: Props) {
           )}
         </article>
       ))}
+      <p className="text-xs" style={{ color: 'var(--fg-muted)' }}>
+        Note: moonrise and moonset times are accurate to within 7 to 10 minutes, so plan accordingly.
+      </p>
     </section>
   )
 }

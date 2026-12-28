@@ -2,7 +2,9 @@ import type { ParkData, ParkNight, PlanningWindow, CloudCoverHour } from '@/type
 import {
   getMoonInfo,
   getDarkWindow,
+  getSunRiseSet,
   getMoonRiseSet,
+  moonUpDuringHour,
   nextNewMoons,
   computeRating,
   weatherVerdict,
@@ -179,6 +181,7 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
     const darkMinutes = Math.max(0, Math.round((dawnUtc.getTime() - duskUtc.getTime()) / 60000))
 
     const { moonrise, moonset } = getMoonRiseSet(dayStart, lat, lon)
+    const { sunrise, sunset } = getSunRiseSet(localNoon, lat, lon)
 
     const { cloudHours, cloudAvg, tempLowF, tempHighF } = darkWindowWeather(
       hourlyByDate,
@@ -188,6 +191,15 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
       darkEnd
     )
     const { rating, emoji } = computeRating(moon.illumination, cloudAvg)
+
+    // Tag each dark-window hour with whether the moon is in the sky during it.
+    // Evening hours (12:00–23:59) belong to this calendar date; 00:00–11:59 to the next.
+    const cloudHoursWithMoon: CloudCoverHour[] = cloudHours.map((h) => {
+      const hh = parseInt(h.hour.slice(0, 2), 10)
+      const day = hh >= 12 ? d : nextD
+      const hourStart = zonedTimeToUtc(day.year, day.month, day.day, hh, 0, tz)
+      return { ...h, moon_up: moonUpDuringHour(hourStart, lat, lon) }
+    })
 
     // "Tonight"/"Tomorrow" now carry the same DOW + month/date detail as every
     // other night's heading, just prefixed with the relative word.
@@ -204,12 +216,14 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
       dark_window_start: darkStart,
       dark_window_end: darkEnd,
       dark_window_minutes: darkMinutes,
+      sunrise: sunrise ? hhmmInZone(sunrise, tz) : '',
+      sunset: sunset ? hhmmInZone(sunset, tz) : '',
       moon_phase_name: moon.phaseName,
       moon_illumination_pct: moon.illumination,
       moon_age_days: moon.ageDays,
       moonrise: moonrise ? hhmmInZone(moonrise, tz) : null,
       moonset: moonset ? hhmmInZone(moonset, tz) : null,
-      cloud_cover_hourly: cloudHours,
+      cloud_cover_hourly: cloudHoursWithMoon,
       cloud_cover_avg_pct: cloudAvg,
       cloud_cover_available: cloudAvg !== null,
       weather_verdict: weatherVerdict(cloudAvg),

@@ -2,10 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ── Color modes ─────────────────────────────────────────────────────────
+   layout.tsx sets data-theme on <html> before first paint: the viewer's saved
+   choice if there is one, otherwise their device setting (light or dark).
+   The ThemeSwitcher in the header changes it and saves the choice.
+   Every color on the site comes from these variables. Don't hard-code colors. */
+
+/* Dark: default, for night use */
+:root,
+:root[data-theme="dark"] {
   --bg-base: #030712;
-  --bg-card: #111827;
-  --bg-card-hover: #1f2937;
+  --bg-card: #333c4a;
+  --bg-card-hover: #3a475b;
   --accent-400: #526788;
   --accent-500: #3d5068;
   --accent-100: #d0dae6;
@@ -13,11 +21,128 @@
   --fg-primary: #f9fafb;
   --fg-secondary: #b0b8c4;   /* 8.7:1 on bg-card, AAA */
   --fg-muted: #9db0c4;       /* 7.7:1 on bg-card, AAA */
-  --border: #1f2937;
-  --rating-great: #22c55e;
-  --rating-good: #84cc16;
-  --rating-marginal: #f59e0b;
+  --border: #434f63;
   --rating-poor: #ef4444;
+
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --moon-dark: rgba(255, 255, 255, 0.06);
+  --moon-lit: #f9fafb;       /* moon icon: lit side */
+  --moon-rim: #b0b8c4;       /* moon icon: dark-side rim */
+  --glow: rgba(255, 255, 255, 0.35);
+
+  --comfort-icy: #3b82f6;
+  --comfort-very_cold: #38bdf8;
+  --comfort-cold: #22d3ee;
+  --comfort-comfortable: #4ade80;
+  --comfort-warm: #a3e635;
+  --comfort-hot: #fbbf24;
+  --comfort-very_hot: #f97316;
+  --comfort-way_too_hot: #f87171;
+
+  --cloud-clear: #4ade80;
+  --cloud-low: #a3e635;
+  --cloud-mid: #fbbf24;
+  --cloud-high: #f87171;
+
+  --hero-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(3, 7, 18, 0.3));
+  --hero-tint: #1c2636;      /* screen-blended: lifts the photo's darkest areas */
+  --hero-blend: screen;
+  --headline-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  --hero-h-mobile: 50vh;
+  --hero-h-desktop: 50vh;
+  --hero-min-mobile: 280px;
+  --hero-min-desktop: 360px;
+}
+
+/* Light: daytime and lit rooms. Hero is shorter so the mode change is visible. */
+:root[data-theme="light"] {
+  --bg-base: #e3e8ef;
+  --bg-card: #ffffff;
+  --bg-card-hover: #eef2f7;
+  --accent-400: #3b5b84;
+  --accent-500: #2d4766;
+  --accent-100: #1e3a5f;
+  --accent-link: #225c86;
+  --fg-primary: #0b1220;
+  --fg-secondary: #334155;
+  --fg-muted: #4b5a6e;
+  --border: #d5dce6;
+  --rating-poor: #b91c1c;
+
+  --chip-bg: rgba(15, 23, 42, 0.07);
+  --moon-dark: #1e293b;      /* moon icon keeps its dark-mode look: pale lit side on a dark disc */
+  --moon-lit: #f9fafb;
+  --moon-rim: #94a3b8;
+  --glow: transparent;
+
+  --comfort-icy: #2563eb;
+  --comfort-very_cold: #0284c7;
+  --comfort-cold: #0891b2;
+  --comfort-comfortable: #15803d;
+  --comfort-warm: #4d7c0f;
+  --comfort-hot: #b45309;
+  --comfort-very_hot: #c2410c;
+  --comfort-way_too_hot: #b91c1c;
+
+  --cloud-clear: #15803d;
+  --cloud-low: #4d7c0f;
+  --cloud-mid: #b45309;
+  --cloud-high: #b91c1c;
+
+  --hero-overlay: linear-gradient(to bottom, rgba(227, 232, 239, 0) 25%, rgba(227, 232, 239, 1) 100%);
+  --hero-tint: transparent;
+  --hero-blend: normal;
+  --headline-shadow: none;
+  --hero-h-mobile: 34vh;
+  --hero-h-desktop: 44vh;
+  --hero-min-mobile: 240px;
+  --hero-min-desktop: 360px;
+}
+
+/* Red: night-vision friendly. Red light keeps eyes dark-adapted, so
+   everything is red on black and the hero photo is tinted red. */
+:root[data-theme="red"] {
+  --bg-base: #000000;
+  --bg-card: #630f0f;
+  --bg-card-hover: #6b1010;
+  --accent-400: #8a2a22;
+  --accent-500: #6b1e18;
+  --accent-100: #ff8a7a;
+  --accent-link: #ff6a5a;
+  --fg-primary: #ff6b5b;
+  --fg-secondary: #e0503f;
+  --fg-muted: #d04a3a;
+  --border: #5c1212;
+  --rating-poor: #ff4a3a;
+
+  --chip-bg: rgba(255, 80, 60, 0.12);
+  --moon-dark: rgba(255, 60, 40, 0.08);
+  --moon-lit: #ff6b5b;       /* moon icon: red mode keeps the text color */
+  --moon-rim: #e0503f;
+  --glow: rgba(255, 60, 40, 0.45);
+
+  --comfort-icy: #ff6a5a;
+  --comfort-very_cold: #ff6a5a;
+  --comfort-cold: #ff6a5a;
+  --comfort-comfortable: #ff8a7a;
+  --comfort-warm: #ff8a7a;
+  --comfort-hot: #ffb0a0;
+  --comfort-very_hot: #ffb0a0;
+  --comfort-way_too_hot: #ffd0c8;
+
+  --cloud-clear: #ff8a7a;
+  --cloud-low: #ff6a5a;
+  --cloud-mid: #e0503f;
+  --cloud-high: #b83a2e;
+
+  --hero-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  --hero-tint: #9a1010;
+  --hero-blend: multiply;
+  --headline-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  --hero-h-mobile: 60vh;
+  --hero-h-desktop: 100vh;
+  --hero-min-mobile: 320px;
+  --hero-min-desktop: 600px;
 }
 
 * {
@@ -52,16 +177,17 @@ body {
   top: 0;
 }
 
-/* Hero section — star-field photo layer */
+/* Hero section — star-field photo layer. Height, overlay and tint come from the color mode. */
 .hero {
-  background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(3, 7, 18, 0.55)),
-    url('/hero-sky.png');
+  background-image: var(--hero-overlay), url('/hero-sky.png');
+  background-color: var(--hero-tint);
+  /* Layers: overlay gradient, photo, tint color. Only the photo uses the mode's blend. */
+  background-blend-mode: normal, var(--hero-blend), normal;
   background-position: top center;
   background-size: cover;
   background-repeat: no-repeat;
-  height: 60vh;
-  min-height: 320px;
+  height: var(--hero-h-mobile);
+  min-height: var(--hero-min-mobile);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -70,9 +196,28 @@ body {
 
 @media (min-width: 768px) {
   .hero {
-    height: 100vh;
-    min-height: 600px;
+    height: var(--hero-h-desktop);
+    min-height: var(--hero-min-desktop);
+    border-radius: 1rem;
+    /* Desktop hero is shorter than the photo, so anchor it to the bottom to keep the trees' base in view. */
+    background-position: center bottom;
   }
+}
+
+/* Red mode: no photo. The intro text sits on the plain background and the
+   content below moves up the page. */
+:root[data-theme="red"] .hero {
+  background-image: none;
+  background-color: var(--bg-base);
+  height: auto;
+  min-height: 0;
+  padding: 2.5rem 0 1rem;
+  border-radius: 0;
+}
+
+/* Headline over the photo gets a soft shadow in dark and red modes. */
+.hero h1 {
+  text-shadow: var(--headline-shadow);
 }
 
 /* Card styles */
@@ -87,20 +232,10 @@ body {
   background-color: var(--bg-card-hover);
 }
 
-/* Rating pill */
-.rating-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+/* Jump targets land below the sticky header */
+[id] {
+  scroll-margin-top: 5rem;
 }
-.rating-great  { background: rgba(34,197,94,0.15);  color: #4ade80; }
-.rating-good   { background: rgba(132,204,22,0.15); color: #a3e635; }
-.rating-marginal { background: rgba(245,158,11,0.15); color: #fbbf24; }
-.rating-poor   { background: rgba(239,68,68,0.15);  color: #f87171; }
 
 /* Focus ring */
 :focus-visible {

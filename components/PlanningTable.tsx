@@ -7,14 +7,14 @@ interface Props {
 // Cool-to-hot ramp matching the Southwest US comfort scale, centered on
 // "Comfortable" as the green midpoint rather than treating heat as universally bad.
 const comfortColor: Record<string, string> = {
-  icy: '#3b82f6',
-  very_cold: '#38bdf8',
-  cold: '#22d3ee',
-  comfortable: '#4ade80',
-  warm: '#a3e635',
-  hot: '#fbbf24',
-  very_hot: '#f97316',
-  way_too_hot: '#f87171',
+  icy: 'var(--comfort-icy)',
+  very_cold: 'var(--comfort-very_cold)',
+  cold: 'var(--comfort-cold)',
+  comfortable: 'var(--comfort-comfortable)',
+  warm: 'var(--comfort-warm)',
+  hot: 'var(--comfort-hot)',
+  very_hot: 'var(--comfort-very_hot)',
+  way_too_hot: 'var(--comfort-way_too_hot)',
 }
 
 const trendLabel: Record<string, string> = {
@@ -71,7 +71,7 @@ export default function PlanningTable({ windows }: Props) {
                     className="inline-block px-2 py-0.5 rounded text-xs font-semibold"
                     style={{
                       color: comfortColor[w.comfort_rating],
-                      background: `${comfortColor[w.comfort_rating]}22`,
+                      background: 'var(--chip-bg)',
                     }}
                   >
                     {w.comfort_label}

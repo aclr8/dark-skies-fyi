@@ -1,29 +1,41 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import ThemeSwitcher from '@/components/ThemeSwitcher'
 
 export const metadata: Metadata = {
   title: 'dark-skies.fyi — Desert Park Dark-Sky Windows',
   description: 'Weekly dark-sky viewing windows for desert state and national parks, starting with Anza-Borrego.',
 }
 
+// Runs before the page is painted, so the right color mode is in place from the
+// first frame. Uses the viewer's saved choice if there is one, otherwise their device setting.
+const themeScript = `(function(){try{var s=localStorage.getItem('dsf-theme');var v=(s==='light'||s==='dark'||s==='red')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',v);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a href="#main" className="skip-nav">Skip to main content</a>
 
-        <header style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg-base)' }}>
+        <header style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg-base)', position: 'sticky', top: 0, zIndex: 50 }}>
           <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <a href="/" style={{ color: 'var(--fg-primary)', textDecoration: 'none' }}>
-              <span className="font-bold text-lg tracking-tight">🌌 dark-skies.fyi</span>
+              <span className="font-bold text-lg tracking-tight inline-flex items-center gap-2">
+                <span aria-hidden="true" style={{ color: 'var(--fg-primary)', fontSize: '1.25rem', lineHeight: 1 }}>☾</span>
+                dark-skies.fyi
+              </span>
             </a>
-            <nav aria-label="Site navigation">
+            <nav aria-label="Site navigation" className="flex items-center gap-3">
+              <ThemeSwitcher />
               <a
                 href="/#suggest"
-                className="text-sm"
-                style={{ color: 'var(--accent-link)', textDecoration: 'none' }}
+                className="inline-block rounded-lg px-4 py-2 text-sm font-semibold"
+                style={{ background: 'var(--accent-link)', color: 'var(--bg-base)', textDecoration: 'none' }}
               >
-                Suggest a park
+                Suggestions
               </a>
             </nav>
           </div>

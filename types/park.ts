@@ -1,6 +1,7 @@
 export interface CloudCoverHour {
   hour: string;
   pct: number;
+  moon_up?: boolean;
 }
 
 export interface ParkNight {
@@ -13,6 +14,8 @@ export interface ParkNight {
   dark_window_start: string;
   dark_window_end: string;
   dark_window_minutes: number;
+  sunrise: string;
+  sunset: string;
   moon_phase_name: string;
   moon_illumination_pct: number;
   moon_age_days: number;

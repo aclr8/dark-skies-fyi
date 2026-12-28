@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getAllParkSlugs, getParkData } from '@/lib/getParkData'
 import WeeklySignal from '@/components/WeeklySignal'
 import PlanningTable from '@/components/PlanningTable'
+import JumpNav from '@/components/JumpNav'
 
 // Data is computed live (moon/twilight math + an Open-Meteo weather call) on
 // each request, cached for an hour — see lib/getParkData.ts. generateStaticParams
@@ -28,7 +29,7 @@ export default async function ParkPage({ params }: Props) {
     <div className="max-w-5xl mx-auto px-4 py-10 space-y-12">
       {/* Park header */}
       <header>
-        <p className="text-sm mb-1" style={{ color: 'var(--accent-400)' }}>
+        <p className="text-sm mb-1" style={{ color: 'var(--accent-link)' }}>
           <a href="/" style={{ color: 'inherit', textDecoration: 'none' }}>← All parks</a>
         </p>
         <h1 className="text-3xl md:text-4xl font-bold" style={{ color: 'var(--fg-primary)' }}>
@@ -53,11 +54,33 @@ export default async function ParkPage({ params }: Props) {
         </p>
       </header>
 
+      {/* Park name stays visible under the sticky header while scrolling, so
+          the viewer always knows which park the sections below describe. */}
+      <div
+        className="sticky z-40 py-2"
+        style={{ top: '4.25rem', background: 'var(--bg-base)', borderBottom: '1px solid var(--border)' }}
+      >
+        <p className="text-sm font-semibold" style={{ color: 'var(--fg-primary)' }}>
+          {park.name}
+        </p>
+      </div>
+
       {/* This week */}
-      <WeeklySignal nights={this_week.nights} />
+      <section id="top" style={{ scrollMarginTop: '7.5rem' }}>
+        <WeeklySignal nights={this_week.nights} />
+      </section>
 
       {/* 12-month planning */}
-      <PlanningTable windows={planning_table} />
+      <section id="planning-ahead" style={{ scrollMarginTop: '7.5rem' }}>
+        <PlanningTable windows={planning_table} />
+      </section>
+
+      <JumpNav
+        items={[
+          { label: 'This Week', id: 'top' },
+          { label: 'Planning Ahead', id: 'planning-ahead' },
+        ]}
+      />
     </div>
   )
 }

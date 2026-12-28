@@ -31,6 +31,7 @@ export function getPhaseName(illumination: number, isWaning: boolean): string {
   }
 }
 
+// DEPRECATED: computed but not displayed on any page. Kept for future rating logic.
 export function computeRating(
   illumination: number,
   cloudAvg: number | null
@@ -198,6 +199,29 @@ export function getDarkWindow(
   const timesD = SunCalc.getTimes(localNoonD, lat, lon)
   const timesD1 = SunCalc.getTimes(localNoonD1, lat, lon)
   return { duskUtc: timesD.night, dawnUtc: timesD1.nightEnd }
+}
+
+// ── Sunrise / sunset (geometric horizon, sun center at -0.833°) ─────────────
+// Uses the same local-noon anchor as getMoonInfo/getDarkWindow so the day's
+// sun times are the ones for that calendar day, not the adjacent one.
+
+export function getSunRiseSet(localNoonD: Date, lat: number, lon: number): { sunrise: Date | null; sunset: Date | null } {
+  const t = SunCalc.getTimes(localNoonD, lat, lon)
+  const valid = (d: Date) => (Number.isNaN(d.getTime()) ? null : d)
+  return { sunrise: valid(t.sunrise), sunset: valid(t.sunset) }
+}
+
+// ── Moon above the horizon during a clock hour ──────────────────────────────
+// Samples the moon's altitude every 10 minutes across [hourStart, hourStart+1h).
+// True if the moon is above the horizon at any sample, i.e. it is in the sky
+// at some point during that hour.
+
+export function moonUpDuringHour(hourStartUtc: Date, lat: number, lon: number): boolean {
+  for (let m = 0; m < 60; m += 10) {
+    const t = new Date(hourStartUtc.getTime() + m * 60000)
+    if (SunCalc.getMoonPosition(t, lat, lon).altitude > 0) return true
+  }
+  return false
 }
 
 // ── Moonrise / moonset within a local calendar day ──────────────────────────

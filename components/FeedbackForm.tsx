@@ -40,12 +40,12 @@ export default function FeedbackForm() {
   return (
     <section aria-labelledby="suggest-heading">
       <h2 id="suggest-heading" className="text-xl font-semibold mb-4" style={{ color: 'var(--fg-primary)' }}>
-        Suggest a Park
+        Suggestions
       </h2>
       <form onSubmit={handleSubmit} className="card space-y-4" noValidate>
         <div>
           <label htmlFor="park-name" className="block text-sm font-medium mb-1" style={{ color: 'var(--fg-secondary)' }}>
-            Park name <span aria-hidden>*</span>
+            Short description <span aria-hidden>*</span>
           </label>
           <input
             id="park-name"
@@ -65,29 +65,9 @@ export default function FeedbackForm() {
           />
         </div>
 
-        <fieldset>
-          <legend className="text-sm font-medium mb-2" style={{ color: 'var(--fg-secondary)' }}>
-            Why this park?
-          </legend>
-          <div className="space-y-2">
-            {['Low light pollution', 'Great access', 'Unique landscape', 'Other'].map((opt) => (
-              <label key={opt} className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: 'var(--fg-secondary)' }}>
-                <input
-                  type="radio"
-                  name="reason"
-                  value={opt}
-                  className="accent-sky-400"
-                  style={{ accentColor: 'var(--accent-400)' }}
-                />
-                {opt}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <div>
           <label htmlFor="notes" className="block text-sm font-medium mb-1" style={{ color: 'var(--fg-secondary)' }}>
-            Notes (optional)
+            Comment
           </label>
           <textarea
             id="notes"

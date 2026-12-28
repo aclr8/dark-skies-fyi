@@ -1,6 +1,7 @@
 import { getAllParkSlugs, getParkData } from '@/lib/getParkData'
 import ParkCard from '@/components/ParkCard'
 import FeedbackForm from '@/components/FeedbackForm'
+import JumpNav from '@/components/JumpNav'
 
 // Data is computed live (moon/twilight math + an Open-Meteo weather call) on
 // each request, cached for an hour so visitors aren't all triggering a fresh
@@ -13,22 +14,23 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero — star-field photo layer via .hero CSS class */}
+      {/* Hero — star-field photo layer via .hero CSS class.
+          On desktop it sits inside the same centered column as the content below. */}
+      <div id="top" className="md:max-w-5xl md:mx-auto md:px-4 md:pt-6">
       <section className="hero" aria-label="Hero">
-        <div className="max-w-5xl mx-auto px-4 w-full">
-          <span
-            className="inline-block text-xs font-semibold tracking-widest uppercase mb-3 px-3 py-1 rounded-full"
-            style={{ background: 'var(--accent-link)', color: 'var(--bg-base)' }}
+        <div className="max-w-5xl mx-auto px-4 md:px-12 w-full">
+          <p
+            className="text-xs font-semibold tracking-widest uppercase mb-3"
+            style={{ color: 'var(--fg-muted)' }}
           >
             Dark-Sky Windows
-          </span>
+          </p>
           <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: 'var(--fg-primary)' }}>
-            Find your next<br />
-            <span style={{ color: 'var(--accent-100)' }}>perfect dark sky</span>
+            Find your next{' '}
+            <span style={{ color: 'var(--accent-100)' }}>dark sky</span>
           </h1>
           <p className="text-lg mb-6 max-w-lg" style={{ color: 'var(--fg-secondary)' }}>
-            Live moon &amp; weather windows for desert state and national parks,
-            refreshed hourly.
+            Live moon phase, rise/set, and weather windows hourly.
           </p>
           <a
             href="#parks"
@@ -39,6 +41,7 @@ export default async function HomePage() {
           </a>
         </div>
       </section>
+      </div>
 
       {/* Park list */}
       <div className="max-w-5xl mx-auto px-4 py-12">
@@ -62,6 +65,14 @@ export default async function HomePage() {
           <FeedbackForm />
         </div>
       </div>
+
+      <JumpNav
+        items={[
+          { label: 'Top', id: 'top' },
+          { label: 'Parks', id: 'parks' },
+          { label: 'Suggestions', id: 'suggest' },
+        ]}
+      />
     </>
   )
 }
