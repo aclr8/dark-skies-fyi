@@ -29,6 +29,11 @@ interface ParkConfig {
   latitude: number
   longitude: number
   timezone: string
+  // NOAA 30-year monthly normals (°F): month -> [avg high, avg low].
+  // Used for the 12-window planning table, because Open-Meteo's forecast
+  // horizon (~16 days) doesn't reach most of those dates.
+  normals: Record<number, [number, number]>
+  normalsStation: string
 }
 
 const PARKS: ParkConfig[] = [
@@ -38,26 +43,30 @@ const PARKS: ParkConfig[] = [
     latitude: 33.495,
     longitude: -116.4434,
     timezone: 'America/Los_Angeles',
+    // NOAA 1991–2020 normals, Borrego Springs, CA (station USW00093184).
+    normals: {
+      1: [70, 42], 2: [75, 46], 3: [83, 52], 4: [91, 58],
+      5: [100, 66], 6: [109, 74], 7: [107, 82], 8: [105, 80],
+      9: [100, 74], 10: [91, 63], 11: [79, 50], 12: [71, 43],
+    },
+    normalsStation: 'Borrego Springs, CA station USW00093184',
+  },
+  {
+    // Reference point: the park's North Entrance (Utah Trail, Twentynine Palms).
+    name: 'Joshua Tree National Park',
+    slug: 'joshua-tree',
+    latitude: 34.0771,
+    longitude: -116.0366,
+    timezone: 'America/Los_Angeles',
+    // NOAA 1991–2020 normals, Twentynine Palms, CA (station USC00049099), rounded to whole °F.
+    normals: {
+      1: [63, 42], 2: [67, 44], 3: [74, 49], 4: [81, 55],
+      5: [90, 63], 6: [99, 71], 7: [104, 77], 8: [103, 76],
+      9: [97, 69], 10: [85, 58], 11: [72, 47], 12: [62, 40],
+    },
+    normalsStation: 'Twentynine Palms, CA station USC00049099',
   },
 ]
-
-// NOAA 30-year climate normals for Borrego Springs, CA (station USW00093184).
-// Used for the 12-window planning table — Open-Meteo's forecast horizon
-// (~16 days) doesn't reach most of these dates, so normals stand in.
-const CLIMATE_NORMALS: Record<number, [number, number]> = {
-  1: [70, 42],
-  2: [75, 46],
-  3: [83, 52],
-  4: [91, 58],
-  5: [100, 66],
-  6: [109, 74],
-  7: [107, 82],
-  8: [105, 80],
-  9: [100, 74],
-  10: [91, 63],
-  11: [79, 50],
-  12: [71, 43],
-}
 
 const SEASONAL_TREND: Record<number, 'up' | 'down' | 'flat'> = {
   1: 'up', 2: 'up', 3: 'up', 4: 'up', 5: 'up', 6: 'flat',
@@ -249,7 +258,7 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
 
     const windowStart = addDays(nmY, nmM, nmD, -2)
     const windowEnd = addDays(nmY, nmM, nmD, 2)
-    const [hi, lo] = CLIMATE_NORMALS[nmM]
+    const [hi, lo] = cfg.normals[nmM]
     const { rating: comfort, label: comfortLabel } = comfortRating(hi)
     const trend = SEASONAL_TREND[nmM]
 
@@ -276,6 +285,7 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
       latitude: cfg.latitude,
       longitude: cfg.longitude,
       timezone: cfg.timezone,
+      normals_station: cfg.normalsStation,
     },
     this_week: { nights },
     planning_table: planningTable,

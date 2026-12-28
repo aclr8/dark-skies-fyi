@@ -2,6 +2,7 @@ import type { PlanningWindow } from '@/types/park'
 
 interface Props {
   windows: PlanningWindow[]
+  station: string
 }
 
 // Cool-to-hot ramp matching the Southwest US comfort scale, centered on
@@ -23,7 +24,7 @@ const trendLabel: Record<string, string> = {
   flat: '–',
 }
 
-export default function PlanningTable({ windows }: Props) {
+export default function PlanningTable({ windows, station }: Props) {
   return (
     <section aria-labelledby="planning-heading">
       <h2 id="planning-heading" className="text-xl font-semibold mb-2" style={{ color: 'var(--fg-primary)' }}>
@@ -99,7 +100,7 @@ export default function PlanningTable({ windows }: Props) {
         >
           NOAA 30-year climate normals
         </a>
-        , Borrego Springs, CA station USW00093184.
+        , {station}.
       </p>
     </section>
   )

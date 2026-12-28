@@ -74,7 +74,7 @@ export default async function ParkPage({ params }: Props) {
 
       {/* 12-month planning */}
       <section id="planning-ahead" style={{ scrollMarginTop: '7.5rem' }}>
-        <PlanningTable windows={planning_table} />
+        <PlanningTable windows={planning_table} station={park.normals_station} />
       </section>
 
       <JumpNav

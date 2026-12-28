@@ -49,6 +49,7 @@ export interface ParkInfo {
   latitude: number;
   longitude: number;
   timezone: string;
+  normals_station: string;
 }
 
 export interface ParkData {
