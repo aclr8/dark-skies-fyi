@@ -243,3 +243,89 @@ body {
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+/* Print / Save as PDF: the This Week section only, on white paper.
+   Light values are set on :root[data-theme] so they win over the color-mode blocks above. */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  /* Dark and light print on white. Red keeps its own colors, so its PDF matches the screen. */
+  :root:not([data-theme="red"]) {
+    --bg-base: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --fg-primary: #000000;
+    --fg-secondary: #222222;
+    --fg-muted: #444444;
+    --accent-400: #1d4ed8;
+    --accent-100: #000000;
+    --accent-link: #1d4ed8;
+    --border: #bbbbbb;
+    --chip-bg: #eeeeee;
+    --moon-dark: #ffffff;
+    --moon-lit: #000000;
+    --moon-rim: #444444;
+    --glow: transparent;
+
+    --comfort-icy: #2563eb;
+    --comfort-very_cold: #0284c7;
+    --comfort-cold: #0891b2;
+    --comfort-comfortable: #15803d;
+    --comfort-warm: #4d7c0f;
+    --comfort-hot: #b45309;
+    --comfort-very_hot: #c2410c;
+    --comfort-way_too_hot: #b91c1c;
+
+    --cloud-clear: #15803d;
+    --cloud-low: #4d7c0f;
+    --cloud-mid: #b45309;
+    --cloud-high: #b91c1c;
+  }
+
+  /* Keep backgrounds when printing, even if the print dialog's backgrounds option is off. */
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :root:not([data-theme="red"]) body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Red prints as red on black, matching the night-vision screen. */
+  :root[data-theme="red"] body {
+    background: #000000 !important;
+    color: #ff6b5b !important;
+  }
+
+  /* The pinned park name is only for the screen. On paper it prints once, in order, at the top. */
+  .park-bar {
+    position: static !important;
+  }
+
+  /* Keep each night's card whole on one page, and keep headings with the content below them. */
+  article,
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Site chrome, the jump buttons, the print button, and the planning table are not printed. */
+  header,
+  footer,
+  nav,
+  .print-hide,
+  #planning-ahead {
+    display: none !important;
+  }
+}

@@ -3,6 +3,7 @@ import { getAllParkSlugs, getParkData } from '@/lib/getParkData'
 import WeeklySignal from '@/components/WeeklySignal'
 import PlanningTable from '@/components/PlanningTable'
 import JumpNav from '@/components/JumpNav'
+import PrintWeekButton from '@/components/PrintWeekButton'
 
 // Data is computed live (moon/twilight math + an Open-Meteo weather call) on
 // each request, cached for an hour — see lib/getParkData.ts. generateStaticParams
@@ -57,7 +58,7 @@ export default async function ParkPage({ params }: Props) {
       {/* Park name stays visible under the sticky header while scrolling, so
           the viewer always knows which park the sections below describe. */}
       <div
-        className="sticky z-40 py-2"
+        className="park-bar sticky z-40 py-2"
         style={{ top: '4.25rem', background: 'var(--bg-base)', borderBottom: '1px solid var(--border)' }}
       >
         <p className="text-sm font-semibold" style={{ color: 'var(--fg-primary)' }}>
@@ -68,6 +69,7 @@ export default async function ParkPage({ params }: Props) {
       {/* This week */}
       <section id="top" style={{ scrollMarginTop: '7.5rem' }}>
         <WeeklySignal nights={this_week.nights} />
+        <PrintWeekButton />
       </section>
 
       {/* 12-month planning */}
