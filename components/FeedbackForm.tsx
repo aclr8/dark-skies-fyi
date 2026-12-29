@@ -52,7 +52,7 @@ export default function FeedbackForm() {
             name="park"
             type="text"
             required
-            placeholder="e.g. Joshua Tree National Park"
+            placeholder="Got a suggested park, feature, or question?"
             className="w-full rounded-lg px-3 py-2 text-sm"
             style={{
               background: 'var(--bg-base)',
