@@ -26,8 +26,8 @@ export default async function HomePage() {
             Dark-Sky Windows
           </p>
           <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: 'var(--fg-primary)' }}>
-            Find your next{' '}
-            <span style={{ color: 'var(--accent-100)' }}>dark sky</span>
+            <span className="hero-accent" style={{ color: 'var(--accent-100)' }}>Dark sky</span>{' '}
+            finder
           </h1>
           <p className="text-lg mb-6 max-w-lg" style={{ color: 'var(--fg-secondary)' }}>
             Live moon phase, rise/set, and weather windows hourly.

@@ -46,6 +46,7 @@
   --cloud-high: #f87171;
 
   --hero-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(3, 7, 18, 0.3));
+  --hero-photo: url('/hero-sky.png');
   --hero-tint: #1c2636;      /* screen-blended: lifts the photo's darkest areas */
   --hero-blend: screen;
   --headline-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
@@ -91,10 +92,11 @@
   --cloud-mid: #b45309;
   --cloud-high: #b91c1c;
 
-  --hero-overlay: linear-gradient(to bottom, rgba(227, 232, 239, 0) 25%, rgba(227, 232, 239, 1) 100%);
+  --hero-overlay: linear-gradient(to bottom, rgba(227, 232, 239, 0.72) 0%, rgba(227, 232, 239, 0.4) 50%, rgba(227, 232, 239, 0.3) 70%, rgba(227, 232, 239, 1) 100%);
+  --hero-photo: url('/hero-day.jpg');
   --hero-tint: transparent;
   --hero-blend: normal;
-  --headline-shadow: none;
+  --headline-shadow: 0 0 12px rgba(227, 232, 239, 0.95), 0 0 3px rgba(227, 232, 239, 0.9);
   --hero-h-mobile: 34vh;
   --hero-h-desktop: 44vh;
   --hero-min-mobile: 240px;
@@ -182,7 +184,7 @@ body {
 
 /* Hero section — star-field photo layer. Height, overlay and tint come from the color mode. */
 .hero {
-  background-image: var(--hero-overlay), url('/hero-sky.png');
+  background-image: var(--hero-overlay), var(--hero-photo);
   background-color: var(--hero-tint);
   /* Layers: overlay gradient, photo, tint color. Only the photo uses the mode's blend. */
   background-blend-mode: normal, var(--hero-blend), normal;
@@ -207,6 +209,14 @@ body {
   }
 }
 
+/* Light: the photo is washed out behind the text, and the hero grows to fit its
+   content so nothing rides up under the sticky header. */
+:root[data-theme="light"] .hero {
+  height: auto;
+  min-height: 0;
+  padding: 3rem 0 2.5rem;
+}
+
 /* Red mode: no photo. The intro text sits on the plain background and the
    content below moves up the page. */
 :root[data-theme="red"] .hero {
@@ -219,8 +229,29 @@ body {
 }
 
 /* Headline over the photo gets a soft shadow in dark and red modes. */
-.hero h1 {
+.hero h1,
+.hero p {
   text-shadow: var(--headline-shadow);
+}
+
+/* Dark: "dark sky" gets an amber halo, borrowed from the warm airglow just above the ridge. */
+:root[data-theme="dark"] .hero-accent {
+  text-shadow: var(--headline-shadow), 0 0 16px rgba(245, 190, 100, 0.55);
+}
+
+/* Dark: a soft pool of cool light behind the whole headline, so it holds against any part of the photo. */
+:root[data-theme="dark"] .hero h1 {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-theme="dark"] .hero h1::before {
+  content: '';
+  position: absolute;
+  inset: -1.5rem -2.5rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(226, 236, 248, 0.2) 0%, rgba(226, 236, 248, 0) 70%);
+  filter: blur(10px);
+  pointer-events: none;
 }
 
 /* Card styles */
