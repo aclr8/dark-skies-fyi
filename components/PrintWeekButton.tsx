@@ -16,9 +16,6 @@ export default function PrintWeekButton() {
       >
         Save as PDF
       </button>
-      <p className="text-sm" style={{ color: 'var(--fg-muted)' }}>
-        Heading out of range? Save this week to read offline.
-      </p>
     </div>
   )
 }

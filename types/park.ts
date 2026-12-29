@@ -34,7 +34,6 @@ export interface PlanningWindow {
   window_start: string;
   window_end: string;
   new_moon_date: string;
-  new_moon_time_local: string;
   temp_high_f: number;
   temp_low_f: number;
   temp_trend: 'up' | 'down' | 'flat';

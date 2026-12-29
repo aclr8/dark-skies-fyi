@@ -79,7 +79,7 @@ export default function ThemeSwitcher() {
             role="radio"
             aria-checked={active}
             onClick={() => pick(m.value)}
-            className="rounded-md px-2.5 py-1 text-xs font-semibold"
+            className="rounded-md px-1.5 sm:px-2.5 py-1 text-xs font-semibold"
             style={{
               background: active ? 'var(--accent-link)' : 'transparent',
               color: active ? 'var(--bg-base)' : 'var(--fg-secondary)',

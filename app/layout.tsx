@@ -21,18 +21,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-nav">Skip to main content</a>
 
         <header style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg-base)', position: 'sticky', top: 0, zIndex: 50 }}>
-          <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
             <a href="/" style={{ color: 'var(--fg-primary)', textDecoration: 'none' }}>
-              <span className="font-bold text-lg tracking-tight inline-flex items-center gap-2">
+              <span className="font-bold text-sm sm:text-lg tracking-tight inline-flex items-center gap-2 whitespace-nowrap">
                 <span aria-hidden="true" style={{ color: 'var(--fg-primary)', fontSize: '1.25rem', lineHeight: 1 }}>☾</span>
                 dark-skies.fyi
               </span>
             </a>
-            <nav aria-label="Site navigation" className="flex items-center gap-3">
+            <nav aria-label="Site navigation" className="flex items-center gap-1.5 sm:gap-3">
               <ThemeSwitcher />
               <a
                 href="/#suggest"
-                className="inline-block rounded-lg px-4 py-2 text-sm font-semibold"
+                className="inline-block rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap"
                 style={{ background: 'var(--accent-link)', color: 'var(--bg-base)', textDecoration: 'none' }}
               >
                 Suggestions
@@ -46,10 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
 
         <footer style={{ borderTop: '1px solid var(--border)', marginTop: '4rem' }}>
-          <div className="max-w-5xl mx-auto px-4 py-6 text-sm" style={{ color: 'var(--fg-muted)' }}>
+          <div className="max-w-5xl mx-auto px-4 pt-6 pb-28 md:py-6 text-sm" style={{ color: 'var(--fg-muted)' }}>
             <p>
               Data: <a href="https://open-meteo.com" style={{ color: 'var(--accent-link)' }}>Open-Meteo</a> ·{' '}
-              Astronomical calculations computed offline ·{' '}
               <a href="mailto:contact@dark-skies.fyi" style={{ color: 'var(--accent-link)' }}>contact@dark-skies.fyi</a> ·{' '}
               <a
                 href="https://www.linkedin.com/in/al-dean/"

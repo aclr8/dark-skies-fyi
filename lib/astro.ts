@@ -45,10 +45,7 @@ export function computeRating(
 
 export function weatherVerdict(cloudAvg: number | null): string | null {
   if (cloudAvg === null) return null
-  if (cloudAvg <= 10) return 'Clear skies forecast'
-  if (cloudAvg <= 30) return `Mostly clear (${cloudAvg}% avg cloud cover)`
-  if (cloudAvg <= 60) return `Partly cloudy (${cloudAvg}% avg cloud cover)`
-  return `Cloudy — ${cloudAvg}% avg cloud cover`
+  return `${cloudAvg}% cloud`
 }
 
 export function moonNote(illumination: number): string | null {

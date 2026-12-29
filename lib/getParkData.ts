@@ -1,4 +1,5 @@
 import type { ParkData, ParkNight, PlanningWindow, CloudCoverHour } from '@/types/park'
+import { TREND_12YR } from './trend12'
 import {
   getMoonInfo,
   getDarkWindow,
@@ -67,11 +68,6 @@ const PARKS: ParkConfig[] = [
     normalsStation: 'Twentynine Palms, CA station USC00049099',
   },
 ]
-
-const SEASONAL_TREND: Record<number, 'up' | 'down' | 'flat'> = {
-  1: 'up', 2: 'up', 3: 'up', 4: 'up', 5: 'up', 6: 'flat',
-  7: 'down', 8: 'down', 9: 'down', 10: 'down', 11: 'down', 12: 'flat',
-}
 
 export function getAllParkSlugs(): string[] {
   return PARKS.map((p) => p.slug)
@@ -260,13 +256,12 @@ export async function getParkData(slug: string): Promise<ParkData | null> {
     const windowEnd = addDays(nmY, nmM, nmD, 2)
     const [hi, lo] = cfg.normals[nmM]
     const { rating: comfort, label: comfortLabel } = comfortRating(hi)
-    const trend = SEASONAL_TREND[nmM]
+    const trend = TREND_12YR[cfg.slug][nmM]
 
     return {
       window_start: isoDate(windowStart.year, windowStart.month, windowStart.day),
       window_end: isoDate(windowEnd.year, windowEnd.month, windowEnd.day),
       new_moon_date: isoDate(nmY, nmM, nmD),
-      new_moon_time_local: hhmmInZone(nmUtc, tz),
       temp_high_f: hi,
       temp_low_f: lo,
       temp_trend: trend,
@@ -301,10 +296,3 @@ export function formatDuration(minutes: number): string {
   return `${h}h ${m}m`
 }
 
-export function to12Hour(time: string): string {
-  if (!time) return ''
-  const [h, m] = time.split(':').map(Number)
-  const suffix = h >= 12 ? 'PM' : 'AM'
-  const hour = h % 12 || 12
-  return `${hour}:${String(m).padStart(2, '0')} ${suffix}`
-}
