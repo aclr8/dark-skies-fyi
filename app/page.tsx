@@ -21,7 +21,7 @@ export default async function HomePage() {
         <div className="max-w-5xl mx-auto px-4 md:px-12 w-full">
           <p
             className="text-xs font-semibold tracking-widest uppercase mb-3"
-            style={{ color: 'var(--fg-muted)' }}
+            style={{ color: 'var(--eyebrow)' }}
           >
             Dark-Sky Windows
           </p>

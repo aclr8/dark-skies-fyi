@@ -21,6 +21,7 @@
   --fg-primary: #f9fafb;
   --fg-secondary: #b0b8c4;   /* 8.7:1 on bg-card, AAA */
   --fg-muted: #9db0c4;       /* 7.7:1 on bg-card, AAA */
+  --eyebrow: #9db0c4;        /* hero eyebrow over the photo */
   --border: #434f63;
   --rating-poor: #ef4444;
 
@@ -66,6 +67,7 @@
   --fg-primary: #0b1220;
   --fg-secondary: #334155;
   --fg-muted: #4b5a6e;
+  --eyebrow: #1e3a52;        /* deep blue: reads over the light hero photo */
   --border: #d5dce6;
   --rating-poor: #b91c1c;
 
@@ -112,6 +114,7 @@
   --fg-primary: #ff6b5b;
   --fg-secondary: #e0503f;
   --fg-muted: #d04a3a;
+  --eyebrow: #d04a3a;
   --border: #5c1212;
   --rating-poor: #ff4a3a;
 
