@@ -14,10 +14,10 @@ export default function ParkCard({ park }: Props) {
   return (
     <Link
       href={`/parks/${slug}`}
-      className="card block no-underline hover:no-underline overflow-hidden"
+      className="card flex flex-col no-underline hover:no-underline overflow-hidden"
       style={{ textDecoration: 'none', padding: 0, border: '2px solid var(--accent-link)' }}
     >
-      <div className="p-6">
+      <div className="p-6 flex-1">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-bold text-lg leading-tight" style={{ color: 'var(--fg-primary)' }}>
             {park.park.name}
