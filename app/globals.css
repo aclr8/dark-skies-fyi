@@ -44,6 +44,7 @@
   --cloud-low: #a3e635;
   --cloud-mid: #fbbf24;
   --cloud-high: #f87171;
+  --cloud-glyph: #e5e7eb;    /* cloud character: near-white, like the original emoji */
 
   --hero-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(3, 7, 18, 0.3));
   --hero-photo: url('/hero-sky.png');
@@ -91,6 +92,7 @@
   --cloud-low: #4d7c0f;
   --cloud-mid: #b45309;
   --cloud-high: #b91c1c;
+  --cloud-glyph: #475569;    /* cloud character: slate grey, readable on white cards */
 
   --hero-overlay: linear-gradient(to bottom, rgba(227, 232, 239, 0.72) 0%, rgba(227, 232, 239, 0.4) 50%, rgba(227, 232, 239, 0.3) 70%, rgba(227, 232, 239, 1) 100%);
   --hero-photo: url('/hero-day.jpg');
@@ -139,6 +141,7 @@
   --cloud-low: #7a2a22;
   --cloud-mid: #c4574a;
   --cloud-high: #ffb3a6;
+  --cloud-glyph: #ffb3a6;    /* cloud character: the palest red in use, matches the bars */
 
   --hero-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
   --hero-tint: #9a1010;
@@ -254,6 +257,27 @@ body {
   pointer-events: none;
 }
 
+/* Cloud character (components/CloudGlyph.tsx). Bounces only at 100% cover. */
+.cloud-glyph {
+  display: inline-block;
+  color: var(--cloud-glyph);
+  vertical-align: middle;
+  transform-origin: center bottom;
+}
+.cloud-glyph--bounce {
+  animation: cloud-bounce 1.1s ease-in-out infinite;
+}
+@keyframes cloud-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  60% { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-glyph--bounce {
+    animation: none;
+  }
+}
+
 /* Card styles */
 .card {
   background-color: var(--bg-card);
@@ -316,6 +340,7 @@ body {
     --cloud-low: #4d7c0f;
     --cloud-mid: #b45309;
     --cloud-high: #b91c1c;
+    --cloud-glyph: #444444;
   }
 
   /* Keep backgrounds when printing, even if the print dialog's backgrounds option is off. */

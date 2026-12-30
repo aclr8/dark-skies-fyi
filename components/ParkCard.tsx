@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ParkData } from '@/types/park'
+import CloudGlyph from './CloudGlyph'
 
 interface Props {
   park: ParkData
@@ -34,7 +35,9 @@ export default function ParkCard({ park }: Props) {
               Dark: {thisNight.dark_window_start} – {thisNight.dark_window_end}
             </div>
             {thisNight.weather_verdict && (
-              <div>☁️ {thisNight.weather_verdict}</div>
+              <div>
+                <CloudGlyph cover={thisNight.cloud_cover_avg_pct} /> {thisNight.weather_verdict}
+              </div>
             )}
           </div>
         )}

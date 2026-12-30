@@ -1,4 +1,5 @@
 import MoonPhaseIcon from './MoonPhaseIcon'
+import CloudGlyph from './CloudGlyph'
 import { formatDuration } from '@/lib/getParkData'
 import { comfortRating } from '@/lib/astro'
 import type { ParkNight } from '@/types/park'
@@ -124,8 +125,9 @@ export default function WeeklySignal({ nights }: Props) {
                 })}
               </div>
               {night.weather_verdict && (
-                <p className="text-sm mt-2 font-medium" style={{ color: 'var(--fg-secondary)' }}>
-                  {night.weather_verdict}
+                <p className="text-sm mt-2 font-medium flex items-center gap-1.5" style={{ color: 'var(--fg-secondary)' }}>
+                  <CloudGlyph cover={night.cloud_cover_avg_pct} />
+                  <span>{night.weather_verdict}</span>
                 </p>
               )}
             </div>
